@@ -1,11 +1,11 @@
-//! Compare installed metadata with R 4.6.1 and verify its derived topic keys.
+//! Compare installed metadata with R 4.6.2 and verify its derived topic keys.
 
 use std::{collections::HashSet, path::PathBuf, process::Command};
 
 use rd_helpdb::{HelpTopicIndex, PackageHelpDb};
 
 const ORACLE: &str = r#"
-if (getRversion() != "4.6.1") quit(status = 42L)
+if (getRversion() != "4.6.2") quit(status = 42L)
 hex <- function(x) {
   if (is.na(x)) return("-")
   paste(sprintf("%02x", as.integer(charToRaw(enc2utf8(x)))), collapse = "")
@@ -51,7 +51,7 @@ fn metadata_matches_r_and_keys_address_installed_help_topics() {
         Err(error) => panic!("run Rscript: {error}"),
     };
     if output.status.code() == Some(42) {
-        eprintln!("skipping help metadata oracle: requires R 4.6.1");
+        eprintln!("skipping help metadata oracle: requires R 4.6.2");
         return;
     }
     assert!(

@@ -310,9 +310,9 @@ Matrix, dplyr, rlang, and R6. The manifest records the expected
 package version and the provenance records the observed version, build, R
 version, platform, locale, and installed path. It is intentionally limited to
 scheduled and manually dispatched runs; it is not a pull-request gate.
-The R 4.6.1 profile has a measured baseline containing stored-entry,
+The R 4.6.2 profile has a measured baseline containing stored-entry,
 root-kind, formals-availability, and oracle comparison counts. The R 4.5.3
-profile has a measured compatibility baseline with the same aggregate counts.
+profile has its own measured compatibility baseline.
 Both fixed-release profiles are blocking; R-devel is observational.
 
 An eligible oracle comparison requires a same-named, non-active runtime

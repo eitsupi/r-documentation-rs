@@ -1,5 +1,5 @@
 # Generate a deterministic synthetic Meta/package.rds fixture.
-# Provenance: R 4.6.1; generated from hand-constructed fictional data without
+# Provenance: R 4.6.2; generated from hand-constructed fictional data without
 # network access or an installed package source tree.
 
 script_path <- sub("^--file=", "", commandArgs(trailingOnly = FALSE)[
@@ -7,7 +7,7 @@ script_path <- sub("^--file=", "", commandArgs(trailingOnly = FALSE)[
 ])
 setwd(dirname(normalizePath(script_path)))
 
-stopifnot(getRversion() == "4.6.1")
+stopifnot(getRversion() == "4.6.2")
 dir.create("data/package-meta", recursive = TRUE, showWarnings = FALSE)
 
 description <- c(

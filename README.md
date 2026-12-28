@@ -4,7 +4,7 @@ Rust crates for reading and modeling R documentation (Rd), from both the help da
 
 ## Status
 
-This repository is pre-release software in the `0.x` series. APIs are unstable. The crates are published on crates.io. The test oracles are built against R 4.6.x, currently including R 4.6.1-generated fixtures.
+This repository is pre-release software in the `0.x` series. APIs are unstable. The crates are published on crates.io. The test oracles use R 4.6.2.
 
 See the [stability policy](STABILITY.md), [changelog](CHANGELOG.md), and [release procedure](RELEASING.md) for compatibility, support, and release-history details.
 
@@ -49,7 +49,7 @@ Workspace crates are under [`crates/`](crates/). Fixtures live next to the tests
 cargo test --workspace --all-features
 ```
 
-The regeneration scripts are needed only when regenerating fixtures; they are not required to run the committed tests. The Rd-source oracle and the envelope, package, and system-macro generators enforce R 4.6.1; the remaining generators do not enforce an R version but record the version used to produce the committed fixtures in their script headers.
+The regeneration scripts are needed only when regenerating fixtures; they are not required to run the committed tests. The Rd-source oracle and the help metadata, archive metadata, envelope, package, and user-macro generators require R 4.6.2. Other generators record the R version used for the committed fixtures in their script headers.
 
 ## License
 

@@ -1,5 +1,5 @@
 # Generate deterministic standalone RDS envelope fixtures.
-# Provenance: R 4.6.1; zstd 1.5.5 (extSoftVersion()[["zstd"]]); run with
+# Provenance: R 4.6.2; zstd 1.5.5 (extSoftVersion()[["zstd"]]); run with
 # `Rscript generate_envelope_fixture.R`.
 
 script_path <- sub("^--file=", "", commandArgs(trailingOnly = FALSE)[
@@ -7,7 +7,7 @@ script_path <- sub("^--file=", "", commandArgs(trailingOnly = FALSE)[
 ])
 setwd(dirname(normalizePath(script_path)))
 
-stopifnot(getRversion() == "4.6.1")
+stopifnot(getRversion() == "4.6.2")
 zstd_version <- extSoftVersion()[["zstd"]]
 stopifnot(!is.null(zstd_version), nzchar(zstd_version))
 dir.create("data/envelope", recursive = TRUE, showWarnings = FALSE)

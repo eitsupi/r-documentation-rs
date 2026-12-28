@@ -1,6 +1,6 @@
-# Generate independently authored Meta/Rd.rds fixtures with R 4.6.1.
+# Generate independently authored Meta/Rd.rds fixtures with R 4.6.2.
 # Run from the repository root. Only rd-helpdb consumes these fixtures.
-stopifnot(getRversion() == "4.6.1")
+stopifnot(getRversion() == "4.6.2")
 out <- "crates/rd-helpdb/tests/fixtures/data"
 
 metadata <- structure(list(

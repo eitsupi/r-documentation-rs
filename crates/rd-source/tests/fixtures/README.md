@@ -2,7 +2,7 @@
 
 The committed oracle set is created or rewritten only by `generate.R --update`,
 and every change is gated by `generate.R --check`. The script pins and enforces
-R 4.6.1.
+R 4.6.2.
 
 Changes that do not intend regeneration must leave every committed `.rds` byte-
 identical; reviewers verify this with `git diff`. A version bump changes the
