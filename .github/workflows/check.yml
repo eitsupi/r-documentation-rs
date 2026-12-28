@@ -215,11 +215,11 @@ jobs:
       - name: Set up R
         uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
         with:
-          r-version: "4.6.1"
+          r-version: "4.6.2"
       - name: Verify R
         run: |
           Rscript --version
-          Rscript -e 'stopifnot(identical(as.character(getRversion()), "4.6.1")); loadNamespace("utils"); loadNamespace("tools")'
+          Rscript -e 'stopifnot(identical(as.character(getRversion()), "4.6.2")); loadNamespace("utils"); loadNamespace("tools")'
       - name: Install R packages
         run: |
           Rscript -e 'install.packages("RcppTOML", repos = "https://packagemanager.posit.co/cran/__linux__/noble/2026-07-01")'

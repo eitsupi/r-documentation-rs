@@ -7,7 +7,7 @@
 
 args <- commandArgs(trailingOnly = TRUE)
 if (length(args) != 2L) stop("usage: corpus_oracle.R FILE_LIST OUTPUT_DIR")
-expected_r_version <- "4.6.1"
+expected_r_version <- "4.6.2"
 if (!identical(as.character(getRversion()), expected_r_version))
   stop("corpus oracle requires R ", expected_r_version, "; found R ", getRversion())
 list_path <- args[[1L]]

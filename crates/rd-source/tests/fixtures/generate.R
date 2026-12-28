@@ -8,7 +8,7 @@
 args <- commandArgs(trailingOnly = TRUE)
 mode <- if (length(args) == 0L) "--check" else args[[1L]]
 if (!mode %in% c("--check", "--update")) stop("use --check or --update")
-expected_r_version <- "4.6.1"
+expected_r_version <- "4.6.2"
 if (!identical(as.character(getRversion()), expected_r_version))
   stop("fixture oracle requires R ", expected_r_version, "; found R ", getRversion())
 

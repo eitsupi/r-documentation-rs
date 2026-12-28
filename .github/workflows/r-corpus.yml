@@ -1,4 +1,4 @@
-# This runs the mass Rd corpus differential test against the pinned R 4.6.1 source tree.
+# This runs the mass Rd corpus differential test against the pinned R 4.6.2 source tree.
 # It is not a required PR gate, but the release procedure in RELEASING.md
 # requires a recent successful run.
 name: R Corpus
@@ -27,11 +27,11 @@ jobs:
       - name: Set up R
         uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
         with:
-          r-version: "4.6.1"
+          r-version: "4.6.2"
       - name: Verify R
         run: |
           Rscript --version
-          Rscript -e 'stopifnot(identical(as.character(getRversion()), "4.6.1")); loadNamespace("utils"); loadNamespace("tools")'
+          Rscript -e 'stopifnot(identical(as.character(getRversion()), "4.6.2")); loadNamespace("utils"); loadNamespace("tools")'
       - name: Cache Rust
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Download R source corpus
@@ -39,17 +39,17 @@ jobs:
           # The pinned hash is authoritative; the CDN-backed cloud mirror is
           # preferred, with the CRAN master as an availability fallback.
           curl --fail --location \
-            --output "$RUNNER_TEMP/R-4.6.1.tar.gz" \
-            https://cloud.r-project.org/src/base/R-4/R-4.6.1.tar.gz \
+            --output "$RUNNER_TEMP/R-4.6.2.tar.gz" \
+            https://cloud.r-project.org/src/base/R-4/R-4.6.2.tar.gz \
           || curl --fail --location \
-            --output "$RUNNER_TEMP/R-4.6.1.tar.gz" \
-            https://cran.r-project.org/src/base/R-4/R-4.6.1.tar.gz
-          echo "4da6e61d2c0aac5f14a2e7e432cb5fcc269efe83da4293050ba7f03dff4e2cf4  $RUNNER_TEMP/R-4.6.1.tar.gz" | sha256sum -c -
-          tar --extract --gzip --file "$RUNNER_TEMP/R-4.6.1.tar.gz" --directory "$RUNNER_TEMP"
+            --output "$RUNNER_TEMP/R-4.6.2.tar.gz" \
+            https://cran.r-project.org/src/base/R-4/R-4.6.2.tar.gz
+          echo "c297040f6392b1dac6e5c0eb398422cfdaedf540ae2205edb9ad0d10cb10ee00  $RUNNER_TEMP/R-4.6.2.tar.gz" | sha256sum -c -
+          tar --extract --gzip --file "$RUNNER_TEMP/R-4.6.2.tar.gz" --directory "$RUNNER_TEMP"
       - name: Run corpus differential test
         run: |
-          RD_SOURCE_CORPUS="$RUNNER_TEMP/R-4.6.1/src/library" cargo test -p rd-source --test corpus_differential --locked -- --ignored
+          RD_SOURCE_CORPUS="$RUNNER_TEMP/R-4.6.2/src/library" cargo test -p rd-source --test corpus_differential --locked -- --ignored
       - name: Run writer round-trip corpus test
         run: |
           # Update this baseline when the pinned R version or writer strictness intentionally changes.
-          RD_SOURCE_CORPUS="$RUNNER_TEMP/R-4.6.1/src/library" RD_WRITER_CORPUS_EXPECT="total=1483 unparsed=626 unserializable=0 round_tripped=857" cargo test -p rd-writer --test corpus_round_trip --locked -- --ignored --nocapture
+          RD_SOURCE_CORPUS="$RUNNER_TEMP/R-4.6.2/src/library" RD_WRITER_CORPUS_EXPECT="total=1483 unparsed=627 unserializable=0 round_tripped=856" cargo test -p rd-writer --test corpus_round_trip --locked -- --ignored --nocapture

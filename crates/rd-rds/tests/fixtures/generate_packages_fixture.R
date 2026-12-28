@@ -1,5 +1,5 @@
 # Generate deterministic CRAN-like PACKAGES.rds fixtures.
-# Provenance: R 4.6.1; generated from a hand-constructed matrix without
+# Provenance: R 4.6.2; generated from a hand-constructed matrix without
 # network access or tools::write_PACKAGES input directories.
 
 script_path <- sub("^--file=", "", commandArgs(trailingOnly = FALSE)[
@@ -7,7 +7,7 @@ script_path <- sub("^--file=", "", commandArgs(trailingOnly = FALSE)[
 ])
 setwd(dirname(normalizePath(script_path)))
 
-stopifnot(getRversion() == "4.6.1")
+stopifnot(getRversion() == "4.6.2")
 dir.create("data/packages", recursive = TRUE, showWarnings = FALSE)
 
 values <- matrix(

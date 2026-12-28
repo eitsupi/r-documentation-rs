@@ -1,5 +1,5 @@
 # Generate a deterministic synthetic Meta/archive.rds fixture.
-# Provenance: R 4.6.1; generated from hand-constructed fictional data without
+# Provenance: R 4.6.2; generated from hand-constructed fictional data without
 # network access, real files, or environment-dependent metadata.
 
 script_path <- sub("^--file=", "", commandArgs(trailingOnly = FALSE)[
@@ -7,7 +7,7 @@ script_path <- sub("^--file=", "", commandArgs(trailingOnly = FALSE)[
 ])
 setwd(dirname(normalizePath(script_path)))
 
-stopifnot(getRversion() == "4.6.1")
+stopifnot(getRversion() == "4.6.2")
 dir.create("data/archive_metadata", recursive = TRUE, showWarnings = FALSE)
 
 fixed_time <- as.POSIXct("2020-01-02 03:04:05", tz = "UTC")

@@ -1,7 +1,7 @@
 { lib, pkgs, ... }:
 
 let
-  rOracleVersion = "4.6.1";
+  rOracleVersion = "4.6.2";
 in
 {
   packages = with pkgs; [

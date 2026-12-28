@@ -1,12 +1,12 @@
 # Generate paired user-macro fixtures with direct and refhook provenance.
-# Provenance: R 4.6.1; run with `Rscript generate_user_macros_fixture.R`.
+# Provenance: R 4.6.2; run with `Rscript generate_user_macros_fixture.R`.
 
 script_path <- sub("^--file=", "", commandArgs(trailingOnly = FALSE)[
     grep("^--file=", commandArgs(trailingOnly = FALSE))
 ])
 setwd(dirname(normalizePath(script_path)))
 
-stopifnot(getRversion() == "4.6.1")
+stopifnot(getRversion() == "4.6.2")
 dir.create("data", showWarnings = FALSE)
 rd <- tools::parse_Rd("rd-src/user-macros.Rd", macros = "rd-src/fixture-macros.Rd")
 # The macro table's parent holds parser closures whose source text includes the
