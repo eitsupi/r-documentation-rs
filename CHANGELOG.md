@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Each crate now has its own version and is released only when it changes, so
+  the versions of the crates can differ from the next release on.
+
 ## [0.5.0] - 2026-10-01
 
 This release makes canonical AST locations and located semantic views

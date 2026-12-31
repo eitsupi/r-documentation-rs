@@ -1,10 +1,12 @@
 # Stability policy
 
-This policy applies to all five workspace crates, which release in lockstep at the same version.
+This policy applies to all five workspace crates. Each crate has its own version and is released only when it changes, so the crates' versions can differ. In this policy, a release means a release of the crate in question.
 
 ## Compatibility
 
 Breaking source or public API changes require a minor version bump. Patch releases preserve source and public API compatibility.
+
+A crate's public API includes the types of other workspace crates that it exposes. Raising the requirement on such a dependency to a version with breaking changes is therefore a breaking change of the exposing crate too, even if its own code is unchanged, and this carries on to the crates that expose its types in turn. A dependency used only internally does not have this effect.
 
 Observable behavior covered by a crate's normative contract is also preserved across patch releases, with one exception. A patch release may correct behavior that did not conform to the normative contract published with the **previous** release. Such a conformance correction must be demonstrated against the same pinned external oracle version, must not add or revise a normative rule or an intentional deviation, and must change behavior only from a contract-forbidden result to the result that contract requires.
 
