@@ -1,4 +1,4 @@
-//! Implementation-sharing surface for the lockstep workspace crates.
+//! Implementation-sharing surface for the workspace crates.
 //!
 //! This module is not a stable public API. It shares the R-like lexical
 //! transition engine with `rd-writer`; `crates/rd-source/CONTRACT.md` remains

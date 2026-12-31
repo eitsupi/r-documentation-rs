@@ -19,7 +19,7 @@ The parser owns meaning. `Comment`, brace, and bracket tokens are not final sema
 
 The byte-oriented R-like lexical transition is implemented in
 `rd-source::unstable_rlike`. This is an implementation-sharing surface for
-the lockstep workspace crates, not a stable public API. The parser keeps a thin
+the workspace crates, not a stable public API. The parser keeps a thin
 adapter around that state, while `rd-writer` consumes the same transitions so
 its escaping decisions cannot structurally drift from parser recognition.
 `crates/rd-source/CONTRACT.md` remains the normative specification of the
