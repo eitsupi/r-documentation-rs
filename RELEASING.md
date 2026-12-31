@@ -1,25 +1,28 @@
 # Releasing
 
-Releases are performed from CI. Pushing a version tag runs the [Publish to crates.io workflow](.github/workflows/publish-crate.yml), which publishes all workspace crates in lockstep with `cargo publish --workspace` via crates.io Trusted Publishing; `cargo` resolves the inter-crate publish order itself. Do not run `cargo publish` locally.
+Each crate has its own version, and a release contains only the crates whose version changed. Releases are performed from CI: the [Publish to crates.io workflow](.github/workflows/publish-crate.yml) is started by hand on `main` and publishes every crate whose version is not on crates.io yet, via crates.io Trusted Publishing. `cargo` resolves the publish order itself. Do not run `cargo publish` locally, except with `--dry-run`.
 
 ## Preconditions
 
+- [ ] Choose a version for each changed crate, following the [stability policy](STABILITY.md). `release-plz update` proposes versions and updates the requirements between the crates; review them, because it does not raise a crate for a breaking change in a dependency whose types the crate exposes.
+- [ ] If `rd_source::unstable_rlike` changed incompatibly, give `rd-source` a breaking version bump. Published `rd-writer` versions use it and accept any compatible `rd-source`.
+- [ ] Update `CHANGELOG.md`: date the release entry and leave `Unreleased` empty.
+- [ ] When changing the release series of a crate, grep tracked Markdown for its previous series string and update every remaining prose reference.
 - [ ] Confirm the Check workflow is green on the release commit.
 - [ ] Confirm the most recent R Corpus run succeeded; that workflow is weekly/manual and is not a PR gate.
-- [ ] Update `CHANGELOG.md`: date the release entry and leave `Unreleased` empty.
-- [ ] Bump the workspace version in lockstep.
-- [ ] When changing the release series, grep tracked Markdown for the previous series string and update every remaining prose reference.
 
-## Pre-tag verification
+## Pre-publish verification
 
 - [ ] Run `cargo deny check` and the repo-wide fixture scan (`.github/scripts/scan_fixture_text.sh`).
-- [ ] For each crate, run `cargo package --list -p <crate>` and confirm the archive contents include `LICENSE`, `README.md`, and every fixture required by its tests; published versions cannot be deleted.
-- [ ] Run `cargo package --workspace --locked` on the clean release commit; it packages and verifies the crates in dependency order.
-- [ ] Review `cargo package --list -p <crate>` for each crate: no unexpected files; the README and the fixtures its tests need are present; explain any file over 100 KiB.
+- [ ] Run `.github/scripts/unpublished_crates.sh` and confirm that it lists exactly the crates to release.
+- [ ] Run `cargo publish --dry-run --locked -p <crate>...` on the clean release commit, with every crate to release in one command. It verifies them against the published versions of the other crates, which `cargo package --workspace` does not.
+- [ ] Review `cargo package --list -p <crate>` for each crate to release: `LICENSE`, `README.md`, and every fixture its tests need are present, with no unexpected files; explain any file over 100 KiB. Published versions cannot be deleted.
 - [ ] Record the compressed and unpacked sizes of each `.crate`.
 - [ ] Never use `--allow-dirty` or `--no-verify`.
 
 ## Publish
 
-- [ ] Push the version tag (`v<version>`, e.g. `v0.1.0`) to run the publish workflow.
+- [ ] Merge the release commit, then run the publish workflow on `main` before merging anything else: `gh workflow run publish-crate.yml --ref main`.
+- [ ] If it fails partway, rerun it. Crates that are already published are skipped.
+- [ ] After it succeeds, tag the commit it published once per released crate, as `<crate>-v<version>` (e.g. `rd-ast-v0.6.0`), and push the tags. Releases up to 0.5.0 used one `v<version>` tag for all crates.
 - [ ] Verify the docs.rs builds and the crates.io README rendering afterwards; crate READMEs link the stability policy by absolute URL for this reason.
