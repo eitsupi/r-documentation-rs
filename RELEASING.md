@@ -6,7 +6,7 @@ Each crate has its own version, and a release contains only the crates whose ver
 
 - [ ] Choose a version for each changed crate, following the [stability policy](STABILITY.md). `release-plz update` proposes versions and updates the requirements between the crates; review them, because it does not raise a crate for a breaking change in a dependency whose types the crate exposes.
 - [ ] If `rd_source::unstable_rlike` changed incompatibly, give `rd-source` a breaking version bump. Published `rd-writer` versions use it and accept any compatible `rd-source`.
-- [ ] Update `CHANGELOG.md`: date the release entry and leave `Unreleased` empty.
+- [ ] Update `CHANGELOG.md`: date the release entry and leave `Unreleased` empty. Use one entry per release and list only the crates with a new version in its heading, e.g. `## [rd-rds 0.6.0, rd-ast 0.6.0, rd-writer 0.5.1] - 2027-01-15`.
 - [ ] When changing the release series of a crate, grep tracked Markdown for its previous series string and update every remaining prose reference.
 - [ ] Confirm the Check workflow is green on the release commit.
 - [ ] Confirm the most recent R Corpus run succeeded; that workflow is weekly/manual and is not a PR gate.
